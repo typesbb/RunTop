@@ -1,0 +1,32 @@
+{
+  "profiles": {
+    "list": {
+      "commandName": "Project",
+      "commandLineArgs": "list"
+    },
+    "poc-SampleCpuBound": {
+      "commandName": "Project",
+      "commandLineArgs": "poc -n SampleCpuBound -d 10"
+    },
+    "attach-SampleCpuBound": {
+      "commandName": "Project",
+      "commandLineArgs": "attach -n SampleCpuBound"
+    },
+    "attach-RunTop.Sample": {
+      "commandName": "Project",
+      "commandLineArgs": "attach -n RunTop.Sample"
+    },
+    "attach-RunTop.Sample (deep)": {
+      "commandName": "Project",
+      "commandLineArgs": "attach -n RunTop.Sample --deep"
+    },
+    "record-RunTop.Sample": {
+      "commandName": "Project",
+      "commandLineArgs": "record -n RunTop.Sample -o trace.nettrace -d 20"
+    },
+    "export-speedscope": {
+      "commandName": "Project",
+      "commandLineArgs": "export speedscope -n SampleCpuBound -o profile.json -d 15"
+    }
+  }
+}

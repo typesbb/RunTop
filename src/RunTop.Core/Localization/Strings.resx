@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error_Generic" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Error_UnknownCommand" xml:space="preserve"><value>Unknown command: {0}</value></data>
+  <data name="Help_Tagline" xml:space="preserve"><value>.NET runtime live diagnostics — non-invasive attach</value></data>
+  <data name="Help_Usage" xml:space="preserve"><value>Usage</value></data>
+  <data name="Help_Keys" xml:space="preserve"><value>Keys: [bold]T[/] thread  [bold]N[/] namespace filter  [bold]Ctrl+F[/] cycle NS  [bold]L[/] language  [bold]Q[/] quit</value></data>
+  <data name="Help_Launch" xml:space="preserve"><value>  [cyan]runtop launch --project path.csproj[/] [--] [app args]</value></data>
+  <data name="List_Title" xml:space="preserve"><value>Diagnosable .NET processes</value></data>
+  <data name="List_Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="List_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Attach_Connecting" xml:space="preserve"><value>Attaching to pid {0}…</value></data>
+  <data name="Attach_DeepMode" xml:space="preserve"><value> (deep mode)</value></data>
+  <data name="Warn_SelfAttach" xml:space="preserve"><value>Attaching to RunTop itself — almost no CPU samples. Start RunTop.Sample first, then attach -n RunTop.Sample.</value></data>
+  <data name="Warn_SelfAttachShort" xml:space="preserve"><value>Warning: target is the current runtop process.</value></data>
+  <data name="Launch_Starting" xml:space="preserve"><value>Launching app, then attaching…</value></data>
+  <data name="Launch_NeedTarget" xml:space="preserve"><value>launch requires --project or --exe</value></data>
+  <data name="Launch_StartFailed" xml:space="preserve"><value>Failed to start target process.</value></data>
+  <data name="Launch_ExitedEarly" xml:space="preserve"><value>Target process exited early (code {0}).</value></data>
+  <data name="Launch_ProcessGone" xml:space="preserve"><value>Target process exited before diagnostics were available.</value></data>
+  <data name="Launch_DiagTimeout" xml:space="preserve"><value>Timed out waiting for diagnostics on pid {0}.</value></data>
+  <data name="Resolve_NeedTarget" xml:space="preserve"><value>Specify -p &lt;pid&gt; or -n &lt;name&gt;.</value></data>
+  <data name="Resolve_NotFound" xml:space="preserve"><value>.NET process not found: {0}</value></data>
+  <data name="Poc_Title" xml:space="preserve"><value>RunTop PoC</value></data>
+  <data name="Poc_Duration" xml:space="preserve"><value>duration</value></data>
+  <data name="Poc_ColItem" xml:space="preserve"><value>Item</value></data>
+  <data name="Poc_ColValue" xml:space="preserve"><value>Value</value></data>
+  <data name="Poc_Samples" xml:space="preserve"><value>Samples</value></data>
+  <data name="Poc_GcEvents" xml:space="preserve"><value>GC events</value></data>
+  <data name="Poc_Overhead" xml:space="preserve"><value>Analyzer CPU ~</value></data>
+  <data name="Poc_TopStacks" xml:space="preserve"><value>Top 5 hot stacks</value></data>
+  <data name="Record_NeedOutput" xml:space="preserve"><value>record requires -o &lt;file.nettrace&gt;</value></data>
+  <data name="Record_Starting" xml:space="preserve"><value>Recording EventPipe → {0} ({1}s)…</value></data>
+  <data name="Export_NeedOutput" xml:space="preserve"><value>export requires -o &lt;file.json&gt;</value></data>
+  <data name="Export_Usage" xml:space="preserve"><value>Usage: runtop export speedscope -p &lt;pid&gt; -o out.json [-d sec]</value></data>
+  <data name="Export_Starting" xml:space="preserve"><value>Collecting samples and exporting Speedscope ({0}s)…</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Written" xml:space="preserve"><value>Written {0}</value></data>
+  <data name="Sample_NoStack" xml:space="preserve"><value>Sample (tid {0})</value></data>
+  <data name="Ui_Title" xml:space="preserve"><value>[bold cyan]RunTop[/] — .NET live diagnostics ({0} mode, sampled stacks)</value></data>
+  <data name="Ui_ModeDeep" xml:space="preserve"><value>deep</value></data>
+  <data name="Ui_ModeStandard" xml:space="preserve"><value>standard</value></data>
+  <data name="Ui_Connected" xml:space="preserve"><value>[green]connected[/]</value></data>
+  <data name="Ui_Connecting" xml:space="preserve"><value>[yellow]connecting…[/]</value></data>
+  <data name="Ui_Events" xml:space="preserve"><value>events {0}</value></data>
+  <data name="Ui_NoEvents" xml:space="preserve"><value>[yellow]no events yet[/]</value></data>
+  <data name="Ui_Target" xml:space="preserve"><value>Target: [bold]{0}[/] (pid {1})  {2}  samples {3}  {4}</value></data>
+  <data name="Ui_Metrics" xml:space="preserve"><value>[bold]── Metrics ──[/]</value></data>
+  <data name="Ui_MetricsLine" xml:space="preserve"><value>CPU [yellow]{0:0.0}%[/]  working set [yellow]{1:0.0} MB[/]  managed heap [yellow]{2:0.0} MB[/]</value></data>
+  <data name="Ui_MetricsTp" xml:space="preserve"><value>ThreadPool [yellow]{0:0}[/]  queue [yellow]{1:0}[/]  Gen2 GC [yellow]{2:0}[/]  active threads [yellow]{3}[/]</value></data>
+  <data name="Ui_Contention" xml:space="preserve"><value>Contention [yellow]{0}[/]  max [yellow]{1:0.0} ms[/]</value></data>
+  <data name="Ui_AspNet" xml:space="preserve"><value>[bold]── ASP.NET ──[/]</value></data>
+  <data name="Ui_AspNetLine" xml:space="preserve"><value>Current requests [yellow]{0:0}[/]  RPS [yellow]{1:0.0}[/]  total [yellow]{2:0}[/]  connections [yellow]{3:0}[/]</value></data>
+  <data name="Ui_Gc" xml:space="preserve"><value>[bold]── GC ──[/]</value></data>
+  <data name="Ui_GcLine" xml:space="preserve"><value>Now: [yellow]{0}[/]  last pause: [yellow]{1:0.0} ms[/]  reason: {2}</value></data>
+  <data name="Ui_GcRecent" xml:space="preserve"><value>Recent: [grey]{0}[/]</value></data>
+  <data name="Ui_Stack" xml:space="preserve"><value>[bold]── Current stack (sampled) ──[/]</value></data>
+  <data name="Ui_WaitingSamples" xml:space="preserve"><value>[grey]Waiting for CPU samples…[/]</value></data>
+  <data name="Ui_Thread" xml:space="preserve"><value>Thread [yellow]{0}[/]  updated {1}</value></data>
+  <data name="Ui_HotPaths" xml:space="preserve"><value>[bold]── Hot paths Top 5 ──[/]</value></data>
+  <data name="Ui_NoSamples" xml:space="preserve"><value>[grey]No samples yet[/]</value></data>
+  <data name="Ui_Insights" xml:space="preserve"><value>[bold]── Insights ──[/]</value></data>
+  <data name="Ui_None" xml:space="preserve"><value>[grey]None[/]</value></data>
+  <data name="Ui_Hint_NoEvents" xml:space="preserve"><value>[yellow]No EventPipe events yet. Attach a running .NET app (e.g. RunTop.Sample), not runtop itself.[/]</value></data>
+  <data name="Ui_Hint_ParseEmpty" xml:space="preserve"><value>[yellow]Many events but nothing parsed. Rebuild RunTop; deep mode floods allocation events.[/]</value></data>
+  <data name="Ui_Hint_NoParsed" xml:space="preserve"><value>[yellow]Events received but parse empty. Try poc; use standard mode without --deep first.[/]</value></data>
+  <data name="Ui_Error" xml:space="preserve"><value>[red]Error: {0}[/]</value></data>
+  <data name="Insight_SyncOverAsync" xml:space="preserve"><value>Thread {0} stack shows sync-over-async (Task.Wait / .Result). Prefer await.</value></data>
+  <data name="Insight_Gen2Pressure" xml:space="preserve"><value>Gen2 GC {0:0} times, heap ~{1:0} MB — check retention, caches, LOH.</value></data>
+  <data name="Insight_ThreadPool" xml:space="preserve"><value>ThreadPool queue {0:0}, workers {1:0}, completed {2:0} — possible starvation.</value></data>
+  <data name="Insight_LockContention" xml:space="preserve"><value>{0} lock contentions (max {1:0.0} ms), hot: {2}</value></data>
+  <data name="Insight_LohAlloc" xml:space="preserve"><value>LOH allocations ~{0:0.0} MB (≥85KB objects) — consider ArrayPool or chunking.</value></data>
+  <data name="Insight_BlockingGc" xml:space="preserve"><value>Last {0} GC pauses &gt; 50 ms (avg {1:0} ms). Tune Gen2 / Server GC.</value></data>
+  <data name="Ui_NsNone" xml:space="preserve"><value>[grey]Namespace filter: (none) — press N to type, Ctrl+F to cycle[/]</value></data>
+  <data name="Ui_NsActive" xml:space="preserve"><value>Namespace filter: [cyan]{0}[/]  (N edit, Esc clear, Ctrl+F cycle)</value></data>
+  <data name="Ui_NsEditing" xml:space="preserve"><value>Namespace filter: [yellow]{0}[/]  Enter=apply Esc=clear</value></data>
+  <data name="Ui_AllocTop" xml:space="preserve"><value>[bold]── Allocation Top 5 ──[/]</value></data>
+  <data name="Ui_AllocSampleHint" xml:space="preserve"><value>(from CPU samples — alloc/GC related frames)</value></data>
+  <data name="Ui_IoSampleHint" xml:space="preserve"><value>(from CPU samples — I/O related frames)</value></data>
+  <data name="Ui_AllocNeedData" xml:space="preserve"><value>[grey]No allocation samples yet (GC allocation sampling enabled by default)[/]</value></data>
+  <data name="Ui_AllocRate" xml:space="preserve"><value>Alloc rate [yellow]{0:0.0} MB/s[/] (EventCounter)</value></data>
+  <data name="Ui_IoTop" xml:space="preserve"><value>[bold]── I/O Top 5 (EventCounter) ──[/]</value></data>
+  <data name="Ui_IoNeedData" xml:space="preserve"><value>[grey]No I/O counters yet — Web/socket traffic helps populate this[/]</value></data>
+  <data name="Ui_IoPeak" xml:space="preserve"><value>peak {0}</value></data>
+  <data name="Ui_NoMatch" xml:space="preserve"><value>[grey]No stacks match namespace filter[/]</value></data>
+  <data name="Ui_StackFilteredOut" xml:space="preserve"><value>[grey]Focused thread stack does not match namespace filter[/]</value></data>
+</root>

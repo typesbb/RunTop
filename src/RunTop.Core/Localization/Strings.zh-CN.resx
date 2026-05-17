@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error_Generic" xml:space="preserve"><value>错误: {0}</value></data>
+  <data name="Error_UnknownCommand" xml:space="preserve"><value>未知命令: {0}</value></data>
+  <data name="Help_Tagline" xml:space="preserve"><value>.NET 运行时实时诊断 — 非侵入 attach</value></data>
+  <data name="Help_Usage" xml:space="preserve"><value>用法</value></data>
+  <data name="Help_Keys" xml:space="preserve"><value>按键: [bold]T[/] 线程  [bold]N[/] 命名空间过滤  [bold]Ctrl+F[/] 轮换 NS  [bold]L[/] 语言  [bold]Q[/] 退出</value></data>
+  <data name="Help_Launch" xml:space="preserve"><value>  [cyan]runtop launch --project path.csproj[/] [--] [应用参数]</value></data>
+  <data name="List_Title" xml:space="preserve"><value>可诊断 .NET 进程</value></data>
+  <data name="List_Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="List_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Attach_Connecting" xml:space="preserve"><value>正在附加到 pid {0}…</value></data>
+  <data name="Attach_DeepMode" xml:space="preserve"><value>（深度模式）</value></data>
+  <data name="Warn_SelfAttach" xml:space="preserve"><value>正在 attach 到 RunTop 自身，几乎没有 CPU 采样。请先启动 RunTop.Sample，再 attach -n RunTop.Sample。</value></data>
+  <data name="Warn_SelfAttachShort" xml:space="preserve"><value>警告: 目标为当前 runtop 进程。</value></data>
+  <data name="Launch_Starting" xml:space="preserve"><value>正在启动应用并附加…</value></data>
+  <data name="Launch_NeedTarget" xml:space="preserve"><value>launch 需要 --project 或 --exe</value></data>
+  <data name="Launch_StartFailed" xml:space="preserve"><value>无法启动目标进程。</value></data>
+  <data name="Launch_ExitedEarly" xml:space="preserve"><value>目标进程过早退出（代码 {0}）。</value></data>
+  <data name="Launch_ProcessGone" xml:space="preserve"><value>目标进程在诊断端口就绪前已退出。</value></data>
+  <data name="Launch_DiagTimeout" xml:space="preserve"><value>等待 pid {0} 诊断端口超时。</value></data>
+  <data name="Resolve_NeedTarget" xml:space="preserve"><value>请指定 -p &lt;pid&gt; 或 -n &lt;进程名&gt;。</value></data>
+  <data name="Resolve_NotFound" xml:space="preserve"><value>未找到 .NET 进程: {0}</value></data>
+  <data name="Poc_Title" xml:space="preserve"><value>RunTop PoC</value></data>
+  <data name="Poc_Duration" xml:space="preserve"><value>时长</value></data>
+  <data name="Poc_ColItem" xml:space="preserve"><value>项</value></data>
+  <data name="Poc_ColValue" xml:space="preserve"><value>值</value></data>
+  <data name="Poc_Samples" xml:space="preserve"><value>采样数</value></data>
+  <data name="Poc_GcEvents" xml:space="preserve"><value>GC 记录</value></data>
+  <data name="Poc_Overhead" xml:space="preserve"><value>分析器 CPU 开销约</value></data>
+  <data name="Poc_TopStacks" xml:space="preserve"><value>Top 5 热栈</value></data>
+  <data name="Record_NeedOutput" xml:space="preserve"><value>record 需要 -o &lt;file.nettrace&gt;</value></data>
+  <data name="Record_Starting" xml:space="preserve"><value>录制 EventPipe → {0}（{1} 秒）…</value></data>
+  <data name="Export_NeedOutput" xml:space="preserve"><value>export 需要 -o &lt;file.json&gt;</value></data>
+  <data name="Export_Usage" xml:space="preserve"><value>用法: runtop export speedscope -p &lt;pid&gt; -o out.json [-d 秒]</value></data>
+  <data name="Export_Starting" xml:space="preserve"><value>采集采样并导出 Speedscope（{0} 秒）…</value></data>
+  <data name="Done" xml:space="preserve"><value>完成</value></data>
+  <data name="Written" xml:space="preserve"><value>已写入 {0}</value></data>
+  <data name="Sample_NoStack" xml:space="preserve"><value>Sample (tid {0})</value></data>
+  <data name="Ui_Title" xml:space="preserve"><value>[bold cyan]RunTop[/] — .NET 运行时实时诊断（{0}模式，采样栈非单步）</value></data>
+  <data name="Ui_ModeDeep" xml:space="preserve"><value>深度</value></data>
+  <data name="Ui_ModeStandard" xml:space="preserve"><value>标准</value></data>
+  <data name="Ui_Connected" xml:space="preserve"><value>[green]已连接[/]</value></data>
+  <data name="Ui_Connecting" xml:space="preserve"><value>[yellow]连接中…[/]</value></data>
+  <data name="Ui_Events" xml:space="preserve"><value>事件 {0}</value></data>
+  <data name="Ui_NoEvents" xml:space="preserve"><value>[yellow]尚无事件[/]</value></data>
+  <data name="Ui_Target" xml:space="preserve"><value>目标: [bold]{0}[/] (pid {1})  {2}  样本 {3}  {4}</value></data>
+  <data name="Ui_Metrics" xml:space="preserve"><value>[bold]── 指标 ──[/]</value></data>
+  <data name="Ui_MetricsLine" xml:space="preserve"><value>CPU [yellow]{0:0.0}%[/]  工作集 [yellow]{1:0.0} MB[/]  托管堆 [yellow]{2:0.0} MB[/]</value></data>
+  <data name="Ui_MetricsTp" xml:space="preserve"><value>线程池 [yellow]{0:0}[/]  队列 [yellow]{1:0}[/]  Gen2 GC [yellow]{2:0}[/]  活跃采样线程 [yellow]{3}[/]</value></data>
+  <data name="Ui_Contention" xml:space="preserve"><value>锁竞争 [yellow]{0}[/]  最长 [yellow]{1:0.0} ms[/]</value></data>
+  <data name="Ui_AspNet" xml:space="preserve"><value>[bold]── ASP.NET ──[/]</value></data>
+  <data name="Ui_AspNetLine" xml:space="preserve"><value>当前请求 [yellow]{0:0}[/]  RPS [yellow]{1:0.0}[/]  总请求 [yellow]{2:0}[/]  连接 [yellow]{3:0}[/]</value></data>
+  <data name="Ui_Gc" xml:space="preserve"><value>[bold]── GC ──[/]</value></data>
+  <data name="Ui_GcLine" xml:space="preserve"><value>当前: [yellow]{0}[/]  上次暂停: [yellow]{1:0.0} ms[/]  原因: {2}</value></data>
+  <data name="Ui_GcRecent" xml:space="preserve"><value>最近: [grey]{0}[/]</value></data>
+  <data name="Ui_Stack" xml:space="preserve"><value>[bold]── 当前采样栈（近似执行位置）──[/]</value></data>
+  <data name="Ui_WaitingSamples" xml:space="preserve"><value>[grey]等待 CPU 采样…[/]</value></data>
+  <data name="Ui_Thread" xml:space="preserve"><value>线程 [yellow]{0}[/]  更新于 {1}</value></data>
+  <data name="Ui_HotPaths" xml:space="preserve"><value>[bold]── 热路径 Top 5 ──[/]</value></data>
+  <data name="Ui_NoSamples" xml:space="preserve"><value>[grey]暂无样本[/]</value></data>
+  <data name="Ui_Insights" xml:space="preserve"><value>[bold]── 优化提示 ──[/]</value></data>
+  <data name="Ui_None" xml:space="preserve"><value>[grey]暂无[/]</value></data>
+  <data name="Ui_Hint_NoEvents" xml:space="preserve"><value>[yellow]尚未收到 EventPipe 事件。请 attach 正在运行的 .NET 应用（如 RunTop.Sample），而非 runtop 自身。[/]</value></data>
+  <data name="Ui_Hint_ParseEmpty" xml:space="preserve"><value>[yellow]已收到大量 CLR 事件但指标未更新。请重新编译 RunTop；深度模式会产生海量分配事件。[/]</value></data>
+  <data name="Ui_Hint_NoParsed" xml:space="preserve"><value>[yellow]已收到事件但解析为空。请用 poc 排查；标准模式请先去掉 --deep。[/]</value></data>
+  <data name="Ui_Error" xml:space="preserve"><value>[red]错误: {0}[/]</value></data>
+  <data name="Insight_SyncOverAsync" xml:space="preserve"><value>线程 {0} 采样栈含同步等待 async 的迹象，建议改为 await。</value></data>
+  <data name="Insight_Gen2Pressure" xml:space="preserve"><value>Gen2 GC {0:0} 次，堆约 {1:0} MB，检查长期存活对象、缓存无界或大对象分配。</value></data>
+  <data name="Insight_ThreadPool" xml:space="preserve"><value>线程池队列 {0:0}，工作线程 {1:0}，已完成 {2:0}，可能存在阻塞导致饥饿。</value></data>
+  <data name="Insight_LockContention" xml:space="preserve"><value>检测到 {0} 次锁竞争（最长 {1:0.0} ms），热点: {2}</value></data>
+  <data name="Insight_LohAlloc" xml:space="preserve"><value>大对象堆分配约 {0:0.0} MB（≥85KB 对象），考虑 ArrayPool 或分块减少 LOH 压力。</value></data>
+  <data name="Insight_BlockingGc" xml:space="preserve"><value>最近 {0} 次 GC 暂停 &gt; 50 ms（平均 {1:0} ms），建议检查 Gen2 / Server GC。</value></data>
+  <data name="Ui_NsNone" xml:space="preserve"><value>[grey]命名空间过滤: 无 — 按 N 输入，Ctrl+F 轮换[/]</value></data>
+  <data name="Ui_NsActive" xml:space="preserve"><value>命名空间过滤: [cyan]{0}[/]  (N 编辑, Esc 清除, Ctrl+F 轮换)</value></data>
+  <data name="Ui_NsEditing" xml:space="preserve"><value>命名空间过滤: [yellow]{0}[/]  Enter=应用 Esc=清除</value></data>
+  <data name="Ui_AllocTop" xml:space="preserve"><value>[bold]── 内存分配 Top 5 ──[/]</value></data>
+  <data name="Ui_AllocSampleHint" xml:space="preserve"><value>（由 CPU 采样栈推断 — 含分配/GC 相关帧）</value></data>
+  <data name="Ui_IoSampleHint" xml:space="preserve"><value>（由 CPU 采样栈推断 — 含 I/O 相关帧）</value></data>
+  <data name="Ui_AllocNeedData" xml:space="preserve"><value>[grey]尚无分配采样（默认已开启 GC 分配采样）[/]</value></data>
+  <data name="Ui_AllocRate" xml:space="preserve"><value>分配速率 [yellow]{0:0.0} MB/s[/] (EventCounter)</value></data>
+  <data name="Ui_IoTop" xml:space="preserve"><value>[bold]── I/O Top 5（EventCounter）──[/]</value></data>
+  <data name="Ui_IoNeedData" xml:space="preserve"><value>[grey]尚无 I/O 计数器 — Web/套接字流量可填充[/]</value></data>
+  <data name="Ui_IoPeak" xml:space="preserve"><value>峰值 {0}</value></data>
+  <data name="Ui_NoMatch" xml:space="preserve"><value>[grey]无匹配命名空间过滤的栈[/]</value></data>
+  <data name="Ui_StackFilteredOut" xml:space="preserve"><value>[grey]当前聚焦线程栈不匹配命名空间过滤[/]</value></data>
+</root>
