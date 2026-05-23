@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Authors>typesbb</Authors>
+    <Company>RunTop</Company>
+    <Product>RunTop</Product>
+    <Description>Non-invasive .NET 8+ runtime diagnostics TUI (EventPipe attach).</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/typesbb/RunTop</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/typesbb/RunTop</PackageProjectUrl>
+  </PropertyGroup>
+</Project>

@@ -39,11 +39,28 @@ dotnet run --project src/RunTop -- attach -p 12345
 dotnet run --project src/RunTop -- attach -n MyApp --deep
 ```
 
-发布为单文件（可选）：
+## 安装
+
+| 环境 | 方式 |
+|------|------|
+| **Windows** | [Releases](https://github.com/typesbb/RunTop/releases) 下载 `runtop-win-x64-v*.zip`，解压运行 `runtop.exe` |
+| **Linux / 容器内** | 在**与目标 .NET 应用相同环境**安装 `runtop`，再 `attach -p <pid>` — 见 [docs/INSTALL-LINUX.md](docs/INSTALL-LINUX.md) |
+
+Linux / 容器内一键安装（示例）：
 
 ```bash
-dotnet publish src/RunTop -c Release -r win-x64 --self-contained -o ./publish
-./publish/runtop list
+curl -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.0
+runtop list
+runtop attach -p 12345
+```
+
+> 不提供单独的 RunTop Docker 镜像；请在应用镜像或目标容器里安装二进制。
+
+维护者发版：[docs/PUBLISHING.md](docs/PUBLISHING.md)（tag `v0.1.0` → GitHub Actions 构建 zip + tar.gz）。
+
+```powershell
+# 本地打 Windows 包
+.\scripts\publish-windows.ps1
 ```
 
 ## 演示样本

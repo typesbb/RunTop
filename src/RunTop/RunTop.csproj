@@ -8,6 +8,9 @@
     <RootNamespace>RunTop</RootNamespace>
     <AssemblyName>runtop</AssemblyName>
     <Description>Real-time .NET runtime monitor (TUI).</Description>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <ItemGroup>
