@@ -4,8 +4,8 @@
 # 从 GitHub Release 安装:
 #   curl -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.0
 #
-# 从本地已解压目录安装:
-#   ./scripts/install.sh --local ./artifacts/publish/linux-x64
+# 从本地已构建目录安装（dotnet publish 输出目录，须含 runtop 二进制）:
+#   ./scripts/install.sh --local ./out
 #
 # 环境变量:
 #   RUNTOP_VERSION   版本号，默认 latest（使用 GitHub 最新 release）
@@ -31,7 +31,7 @@ Usage: install.sh [options]
 
 示例:
   install.sh -v 0.1.0
-  install.sh --local ./artifacts/publish/linux-x64
+  install.sh --local ./out
   INSTALL_DIR=$HOME/.local/bin install.sh -v 0.1.0
 EOF
 }

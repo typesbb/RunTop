@@ -1,5 +1,7 @@
 # Linux / 容器内安装 RunTop
 
+[English](INSTALL-LINUX.en.md) | **简体中文**
+
 RunTop 应在**与目标 .NET 应用相同的环境**里运行（同一台 Linux 主机、同一容器、或共享 PID 的 sidecar），通过 **PID / 进程名** attach，而不是单独拉一个「RunTop 镜像」去远程监控。
 
 ## 方式一：安装脚本（推荐）
@@ -55,8 +57,8 @@ runtop attach -n dotnet    # 或 attach -p <目标 pid>
 ```bash
 git clone https://github.com/typesbb/RunTop.git
 cd RunTop
-./scripts/publish-linux.sh 0.1.0
-./scripts/install.sh --local ./artifacts/publish/linux-x64
+dotnet publish src/RunTop/RunTop.csproj -c Release -r linux-x64 --self-contained -o ./out
+./scripts/install.sh --local ./out
 ```
 
 ## 使用注意
@@ -67,10 +69,11 @@ cd RunTop
 | **Kubernetes** | 常用 `kubectl exec -it <pod> -- runtop attach -p 1`（容器内需已安装 runtop） |
 | **权限** | attach 通常需与目标进程**同一用户**；部分环境需 `CAP_SYS_PTRACE` 等策略 |
 | **TUI** | 需要交互终端（`-t`）；无 TTY 时仅适合 `list` / `poc` 等非 Live 命令 |
+| **语言** | `--lang zh` / `--lang en` / `--lang auto`；TUI 中按 **`L`** 切换 |
 
 ## 不需要 Docker 镜像的原因
 
 - 诊断基于本机 Diagnostic Port，**必须在能看到目标 PID 的命名空间里**执行。
 - 单独分发 `runtop` 二进制更简单；由你在应用镜像或宿主机上安装即可。
 
-Windows 安装见 [PUBLISHING.md](PUBLISHING.md) 中的 zip 包说明。
+Windows 安装见 [INSTALL-WINDOWS.md](INSTALL-WINDOWS.md)。

@@ -1,4 +1,5 @@
 artifacts/
+maintainer/
 bin/
 obj/
 .vs/

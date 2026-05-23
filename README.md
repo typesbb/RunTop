@@ -1,5 +1,7 @@
 # RunTop
 
+[English](README.en.md) | **简体中文** · [文档语言说明](docs/LANGUAGES.zh-CN.md)
+
 **RunTop** 是面向 .NET 8+ 的**非侵入式**运行时实时诊断工具：独立进程通过 Diagnostic Port attach 目标应用，在终端 TUI 中展示 CPU/内存/线程池指标、GC 活动、CPU 采样栈（热路径）、以及启发式优化建议。
 
 > 名称含义：Runtime + Top，类似 `htop` 之于进程列表。
@@ -43,8 +45,8 @@ dotnet run --project src/RunTop -- attach -n MyApp --deep
 
 | 环境 | 方式 |
 |------|------|
-| **Windows** | [Releases](https://github.com/typesbb/RunTop/releases) 下载 `runtop-win-x64-v*.zip`，解压运行 `runtop.exe` |
-| **Linux / 容器内** | 在**与目标 .NET 应用相同环境**安装 `runtop`，再 `attach -p <pid>` — 见 [docs/INSTALL-LINUX.md](docs/INSTALL-LINUX.md) |
+| **Windows** | 见 [docs/INSTALL-WINDOWS.md](docs/INSTALL-WINDOWS.md)（Release zip 或源码运行） |
+| **Linux / 容器内** | 见 [docs/INSTALL-LINUX.md](docs/INSTALL-LINUX.md)（须与目标 .NET 进程同环境） |
 
 Linux / 容器内一键安装（示例）：
 
@@ -56,12 +58,7 @@ runtop attach -p 12345
 
 > 不提供单独的 RunTop Docker 镜像；请在应用镜像或目标容器里安装二进制。
 
-维护者发版：[docs/PUBLISHING.md](docs/PUBLISHING.md)（tag `v0.1.0` → GitHub Actions 构建 zip + tar.gz）。
-
-```powershell
-# 本地打 Windows 包
-.\scripts\publish-windows.ps1
-```
+**界面语言**：`--lang zh` / `--lang en` / `--lang auto`；TUI 中按 **`L`** 切换。
 
 ## 演示样本
 
@@ -88,6 +85,7 @@ dotnet run --project src/RunTop -- attach -n RunTop.Sample --deep
 | 键 | 作用 |
 |----|------|
 | `T` | 切换查看的线程采样栈 |
+| `L` | 切换界面语言（中 / 英） |
 | `Q` / `Esc` | 退出 |
 
 ## 命令参考
@@ -112,6 +110,7 @@ dotnet run --project src/RunTop -- attach -n RunTop.Sample --deep
 | `--deep` | 启用 GC 分配采样、锁竞争、LOH/锁相关 Insights |
 | `--aspnet` | 额外订阅 `Microsoft.AspNetCore.Hosting` 计数器 |
 | `--symbols <path>` | 符号搜索路径（PDB） |
+| `--lang <auto\|zh\|en>` | 界面语言（默认 `auto`） |
 
 ## 架构概览
 
@@ -172,8 +171,6 @@ dotnet run --project src/RunTop -- poc -n SampleCpuBound -d 8
 ```
 
 添加新 Insight：在 `src/RunTop.Core/Insights/Rules/` 新建规则类，并在 `InsightEngine` 中注册。
-
-Agent 协作：仓库内 `.cursor/skills/runtop/SKILL.md` 供 Cursor 在修改本项目时加载。
 
 ## 许可证
 

@@ -68,5 +68,11 @@ dotnet run --project src/RunTop -- export speedscope -p <pid> -o out.json -d 20
 
 ## 参考
 
-- 用户文档：[README.md](../../../README.md)
+- 用户文档（中/英）：[README.md](../../../README.md)、[README.en.md](../../../README.en.md)
+- 安装：[docs/INSTALL-LINUX.md](../../../docs/INSTALL-LINUX.md)、[docs/INSTALL-WINDOWS.md](../../../docs/INSTALL-WINDOWS.md)
 - 架构细节：[reference.md](reference.md)
+
+## 发布（不进入公开仓库）
+
+- 维护者打包脚本与发版说明在 **`maintainer/`**（已加入 `.gitignore`，仅本地保留）。
+- 公开仓库保留 [`.github/workflows/release.yml`](../../../.github/workflows/release.yml) 供 tag 触发 CI；**不要**在 `docs/` 或 `README` 中写发版流程。
