@@ -9,7 +9,7 @@
   <data name="Help_Tagline" xml:space="preserve"><value>.NET 运行时实时诊断 — 非侵入 attach</value></data>
   <data name="Help_Usage" xml:space="preserve"><value>用法</value></data>
   <data name="Help_Keys" xml:space="preserve"><value>按键: [bold]T[/] 线程  [bold]N[/] 命名空间过滤  [bold]Ctrl+F[/] 轮换 NS  [bold]L[/] 语言  [bold]Q[/] 退出</value></data>
-  <data name="Help_Launch" xml:space="preserve"><value>  [cyan]runtop launch --project path.csproj[/] [--] [应用参数]</value></data>
+  <data name="Help_Launch" xml:space="preserve"><value>  [cyan]runtop launch --project path.csproj[/] [[--]] [[应用参数]]</value></data>
   <data name="List_Title" xml:space="preserve"><value>可诊断 .NET 进程</value></data>
   <data name="List_Pid" xml:space="preserve"><value>PID</value></data>
   <data name="List_Name" xml:space="preserve"><value>名称</value></data>

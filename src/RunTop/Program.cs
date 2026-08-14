@@ -60,13 +60,15 @@ static void PrintHelp()
     AnsiConsole.WriteLine();
     AnsiConsole.MarkupLine($"[bold]{Loc.T("Help_Usage")}[/]");
     AnsiConsole.MarkupLine("  [cyan]runtop list[/]");
-    AnsiConsole.MarkupLine("  [cyan]runtop attach -p <pid>[/] [-n name] [--ns filter] [--deep] [--no-alloc] [--aspnet] [--symbols path] [--lang zh|en]");
+    AnsiConsole.MarkupLine(
+        "  [cyan]runtop attach -p <pid>[/] " +
+        Markup.Escape("[-n name] [--ns filter] [--deep] [--no-alloc] [--aspnet] [--symbols path] [--lang zh|en]"));
     AnsiConsole.MarkupLine(Loc.T("Help_Launch"));
-    AnsiConsole.MarkupLine("  [cyan]runtop poc -p <pid>[/] [-d sec] [--deep]");
-    AnsiConsole.MarkupLine("  [cyan]runtop record -p <pid> -o file.nettrace[/] [-d sec]");
-    AnsiConsole.MarkupLine("  [cyan]runtop export speedscope -p <pid> -o out.json[/] [-d sec]");
+    AnsiConsole.MarkupLine("  [cyan]runtop poc -p <pid>[/] " + Markup.Escape("[-d sec] [--deep]"));
+    AnsiConsole.MarkupLine("  [cyan]runtop record -p <pid> -o file.nettrace[/] " + Markup.Escape("[-d sec]"));
+    AnsiConsole.MarkupLine("  [cyan]runtop export speedscope -p <pid> -o out.json[/] " + Markup.Escape("[-d sec]"));
     AnsiConsole.MarkupLine("");
-    AnsiConsole.MarkupLine($"[grey]{Loc.T("Help_Keys")}[/]");
+    AnsiConsole.MarkupLine(Loc.T("Help_Keys"));
 }
 
 static int RunList()

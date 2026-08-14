@@ -81,7 +81,7 @@ public static class DashboardRenderer
             : Loc.T("Ui_NoEvents");
         return Loc.T(
             "Ui_Target",
-            state.TargetProcessName,
+            Markup.Escape(state.TargetProcessName ?? ""),
             state.TargetProcessId,
             status,
             state.TotalSamples,
@@ -159,9 +159,9 @@ public static class DashboardRenderer
         sb.AppendLine(Loc.T("Ui_Gc"));
         sb.AppendLine(Loc.T(
             "Ui_GcLine",
-            state.Gc.Phase,
+            Markup.Escape(state.Gc.Phase ?? "-"),
             state.Gc.LastPauseMs,
-            state.Gc.LastReason ?? "-"));
+            Markup.Escape(state.Gc.LastReason ?? "-")));
 
         var history = state.Gc.Snapshot();
         if (history.Count > 0)
