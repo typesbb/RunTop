@@ -7,6 +7,14 @@ using Spectre.Console;
 
 ApplyCultureFromArgs(args);
 
+if (args.Length > 0 && args[0] is "-V" or "--version" or "version")
+{
+    var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+    var display = version is null ? "0.0.0" : $"{version.Major}.{version.Minor}.{version.Build}";
+    AnsiConsole.WriteLine($"runtop {display}");
+    return 0;
+}
+
 if (args.Length == 0 || args[0] is "-h" or "--help" or "help")
 {
     PrintHelp();
@@ -145,7 +153,7 @@ static async Task<int> RunAttachSessionAsync(
     {
         await AnsiConsole.Live(DashboardRenderer.Build(monitor))
             .AutoClear(false)
-            .Overflow(VerticalOverflow.Ellipsis)
+            .Overflow(VerticalOverflow.Crop)
             .StartAsync(async ctx =>
             {
                 while (!cts.Token.IsCancellationRequested)

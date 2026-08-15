@@ -15,47 +15,60 @@ public static class DashboardRenderer
         table.AddColumn(new TableColumn("").NoWrap());
 
         var mode = state.Options.DeepMode ? Loc.T("Ui_ModeDeep") : Loc.T("Ui_ModeStandard");
-        table.AddRow(Loc.T("Ui_Title", mode));
-        table.AddRow(RenderHeader(state));
-        table.AddRow(RenderNamespaceBar(state));
-        table.AddRow(RenderMetrics(state));
+        AddSafeRow(table, Loc.T("Ui_Title", Markup.Escape(mode)));
+        AddSafeRow(table, RenderHeader(state));
+        AddSafeRow(table, RenderNamespaceBar(state));
+        AddSafeRow(table, RenderMetrics(state));
         if (ShouldShowAspNet(state))
         {
-            table.AddRow(RenderAspNet(state));
+            AddSafeRow(table, RenderAspNet(state));
         }
 
-        table.AddRow(RenderGc(state));
-        table.AddRow(RenderLiveStack(state));
-        table.AddRow(RenderHotPaths(state));
-        table.AddRow(RenderAllocTop(state));
-        table.AddRow(RenderIoTop(state));
-        table.AddRow(RenderInsights(state));
-        table.AddRow(Loc.T("Help_Keys"));
+        AddSafeRow(table, RenderGc(state));
+        AddSafeRow(table, RenderLiveStack(state));
+        AddSafeRow(table, RenderHotPaths(state));
+        AddSafeRow(table, RenderAllocTop(state));
+        AddSafeRow(table, RenderIoTop(state));
+        AddSafeRow(table, RenderInsights(state));
+        AddSafeRow(table, Loc.T("Help_Keys"));
 
         if (!string.IsNullOrEmpty(state.Warning))
         {
-            table.AddRow($"[yellow]{Markup.Escape(state.Warning)}[/]");
+            AddSafeRow(table, $"[yellow]{Markup.Escape(state.Warning)}[/]");
         }
 
         if (state.IsConnected && state.RawEventsSeen == 0 && string.IsNullOrEmpty(state.Error))
         {
-            table.AddRow(Loc.T("Ui_Hint_NoEvents"));
+            AddSafeRow(table, Loc.T("Ui_Hint_NoEvents"));
         }
         else if (state.RawEventsSeen > 1000 && state.ParsedEvents == 0)
         {
-            table.AddRow(Loc.T("Ui_Hint_ParseEmpty"));
+            AddSafeRow(table, Loc.T("Ui_Hint_ParseEmpty"));
         }
         else if (state.RawEventsSeen > 0 && state.TotalSamples == 0 && !state.Counters.HasAnyEventPipeCounter && state.ParsedEvents == 0)
         {
-            table.AddRow(Loc.T("Ui_Hint_NoParsed"));
+            AddSafeRow(table, Loc.T("Ui_Hint_NoParsed"));
         }
 
         if (!string.IsNullOrEmpty(state.Error))
         {
-            table.AddRow(Loc.T("Ui_Error", Markup.Escape(state.Error)));
+            AddSafeRow(table, Loc.T("Ui_Error", Markup.Escape(state.Error)));
         }
 
         return table;
+    }
+
+    /// <summary>Parse markup eagerly; on failure show escaped plain text so Live UI does not crash.</summary>
+    private static void AddSafeRow(Table table, string markup)
+    {
+        try
+        {
+            table.AddRow(new Markup(markup));
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
+        {
+            table.AddRow(new Text(markup));
+        }
     }
 
     private static string RenderNamespaceBar(RunTopState state)
