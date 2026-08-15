@@ -10,16 +10,17 @@ RunTop 应在**与目标 .NET 应用相同的环境**里运行（同一台 Linux
 
 ```bash
 # 指定版本（与 GitHub Release tag 一致，不含 v 前缀）
-curl -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.0
+curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.2
 
 # 安装到用户目录（无 root 时）
-curl -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.0 -d "$HOME/.local/bin"
+curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.2 -d "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
 验证：
 
 ```bash
+runtop --version
 runtop list
 runtop attach -p 1    # 示例：按实际 PID
 ```
@@ -29,7 +30,7 @@ runtop attach -p 1    # 示例：按实际 PID
 从 [GitHub Releases](https://github.com/typesbb/RunTop/releases) 下载 `runtop-linux-x64-v*.tar.gz`：
 
 ```bash
-tar -xzf runtop-linux-x64-v0.1.0.tar.gz
+tar -xzf runtop-linux-x64-v0.1.2.tar.gz
 sudo install -m 755 runtop /usr/local/bin/runtop
 runtop list
 ```
@@ -39,8 +40,8 @@ runtop list
 在**你的应用** Dockerfile 中安装，而不是使用单独的 RunTop 镜像：
 
 ```dockerfile
-ARG RUNTOP_VERSION=0.1.0
-RUN curl -fsSL "https://github.com/typesbb/RunTop/releases/download/v${RUNTOP_VERSION}/runtop-linux-x64-v${RUNTOP_VERSION}.tar.gz" \
+ARG RUNTOP_VERSION=0.1.2
+RUN curl --http1.1 -fsSL "https://github.com/typesbb/RunTop/releases/download/v${RUNTOP_VERSION}/runtop-linux-x64-v${RUNTOP_VERSION}.tar.gz" \
     | tar -xz -C /usr/local/bin runtop \
     && chmod +x /usr/local/bin/runtop
 ```
