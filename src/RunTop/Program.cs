@@ -1,4 +1,5 @@
 using RunTop.Core.Attach;
+using RunTop.Core.Aggregation;
 using RunTop.Core.Export;
 using RunTop.Core.Localization;
 using RunTop.Core.Models;
@@ -264,7 +265,7 @@ static async Task<int> RunPocAsync(string[] args)
     foreach (var (stack, count, pct) in result.TopStacks)
     {
         var line = stack.Length > 100 ? stack[..97] + "..." : stack;
-        AnsiConsole.MarkupLine($"[yellow]{pct,5:0.0}%[/] ({count}) {Markup.Escape(line)}");
+        AnsiConsole.MarkupLine($"[yellow]{pct,5:0.0}%[/] ({count}) {Markup.Escape(FormatHelper.NormalizeSymbolName(line))}");
     }
 
     return 0;

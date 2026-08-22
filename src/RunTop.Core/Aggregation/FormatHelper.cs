@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace RunTop.Core.Aggregation;
 
 public static class FormatHelper
@@ -40,5 +42,71 @@ public static class FormatHelper
         }
 
         return $"{amount:0} B";
+    }
+
+    public static string NormalizeSymbolName(string value)
+    {
+        if (string.IsNullOrEmpty(value) || !value.Contains('`'))
+        {
+            return value;
+        }
+
+        var builder = new StringBuilder(value.Length + 8);
+        for (var i = 0; i < value.Length; i++)
+        {
+            if (value[i] != '`' || i + 1 >= value.Length || !char.IsDigit(value[i + 1]))
+            {
+                builder.Append(value[i]);
+                continue;
+            }
+
+            var arityEnd = i + 1;
+            while (arityEnd < value.Length && char.IsDigit(value[arityEnd]))
+            {
+                arityEnd++;
+            }
+
+            if (arityEnd < value.Length && value[arityEnd] == '[')
+            {
+                var depth = 0;
+                var end = arityEnd;
+                for (; end < value.Length; end++)
+                {
+                    if (value[end] == '[')
+                    {
+                        depth++;
+                    }
+                    else if (value[end] == ']')
+                    {
+                        depth--;
+                        if (depth == 0)
+                        {
+                            break;
+                        }
+                    }
+                }
+
+                if (end < value.Length)
+                {
+                    builder.Append('<');
+                    builder.Append(NormalizeSymbolName(value[(arityEnd + 1)..end]));
+                    builder.Append('>');
+                    i = end;
+                    continue;
+                }
+            }
+
+            var arity = int.Parse(value.AsSpan(i + 1, arityEnd - i - 1));
+            builder.Append('<');
+            for (var comma = 1; comma < arity; comma++)
+            {
+                builder.Append(',');
+            }
+
+            builder.Append('>');
+            i = arityEnd - 1;
+        }
+
+        return builder.ToString();
     }
 }

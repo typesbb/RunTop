@@ -207,7 +207,7 @@ public static class DashboardRenderer
         sb.AppendLine(Loc.T("Ui_Thread", focused.ThreadId, focused.UpdatedAt.LocalDateTime.ToString("HH:mm:ss")));
         foreach (var frame in focused.Frames.Take(8))
         {
-            sb.AppendLine($"  [cyan]→[/] {Markup.Escape(frame)}");
+            sb.AppendLine($"  [cyan]→[/] {Markup.Escape(FormatHelper.NormalizeSymbolName(frame))}");
         }
 
         return sb.ToString().TrimEnd();
@@ -230,7 +230,7 @@ public static class DashboardRenderer
         foreach (var entry in hot)
         {
             var line = entry.Stack.Length > 90 ? entry.Stack[..87] + "..." : entry.Stack;
-            sb.AppendLine($"[yellow]{entry.Percent,5:0.0}%[/] ({entry.Samples}) {Markup.Escape(line)}");
+            sb.AppendLine($"[yellow]{entry.Percent,5:0.0}%[/] ({entry.Samples}) {Markup.Escape(FormatHelper.NormalizeSymbolName(line))}");
         }
 
         return sb.ToString().TrimEnd();
