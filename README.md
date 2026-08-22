@@ -51,7 +51,7 @@ dotnet run --project src/RunTop -- attach -n MyApp --deep
 Linux / 容器内一键安装（示例）：
 
 ```bash
-curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.2
+curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.3
 runtop list
 runtop attach -p 12345
 ```

@@ -10,10 +10,10 @@ On the target machine or inside the container (`curl`, `tar` required):
 
 ```bash
 # Version matches GitHub Release tag without the "v" prefix
-curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.2
+curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.3
 
 # User install dir when root is not available
-curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.2 -d "$HOME/.local/bin"
+curl --http1.1 -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.3 -d "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
@@ -30,7 +30,7 @@ runtop attach -p 1    # use the real PID
 Download `runtop-linux-x64-v*.tar.gz` from [GitHub Releases](https://github.com/typesbb/RunTop/releases):
 
 ```bash
-tar -xzf runtop-linux-x64-v0.1.2.tar.gz
+tar -xzf runtop-linux-x64-v0.1.3.tar.gz
 sudo install -m 755 runtop /usr/local/bin/runtop
 runtop list
 ```
@@ -40,7 +40,7 @@ runtop list
 Install into **your application** Dockerfile, not a standalone RunTop image:
 
 ```dockerfile
-ARG RUNTOP_VERSION=0.1.2
+ARG RUNTOP_VERSION=0.1.3
 RUN curl --http1.1 -fsSL "https://github.com/typesbb/RunTop/releases/download/v${RUNTOP_VERSION}/runtop-linux-x64-v${RUNTOP_VERSION}.tar.gz" \
     | tar -xz -C /usr/local/bin runtop \
     && chmod +x /usr/local/bin/runtop

@@ -2,7 +2,7 @@
 # 在 Linux 或容器内安装 runtop 到 PATH（与目标 .NET 进程同环境，按 PID attach）
 #
 # 从 GitHub Release 安装:
-#   curl -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.2
+#   curl -fsSL https://raw.githubusercontent.com/typesbb/RunTop/master/scripts/install.sh | bash -s -- -v 0.1.3
 #
 # 从本地已构建目录安装（dotnet publish 输出目录，须含 runtop 二进制）:
 #   ./scripts/install.sh --local ./out
@@ -24,15 +24,15 @@ usage() {
   cat <<'EOF'
 Usage: install.sh [options]
 
-  -v, --version VER   Release 版本，如 0.1.2（对应 tag v0.1.2）
+  -v, --version VER   Release 版本，如 0.1.3（对应 tag v0.1.3）
   -l, --local DIR     从本地 publish 目录安装（含 runtop 二进制）
   -d, --dir DIR       安装目标目录（默认 /usr/local/bin）
   -h, --help          显示帮助
 
 示例:
-  install.sh -v 0.1.2
+  install.sh -v 0.1.3
   install.sh --local ./out
-  INSTALL_DIR=$HOME/.local/bin install.sh -v 0.1.2
+  INSTALL_DIR=$HOME/.local/bin install.sh -v 0.1.3
 EOF
 }
 
@@ -83,7 +83,7 @@ if [[ -z "$VERSION" ]]; then
   VERSION="$(grep -oP '"tag_name"\s*:\s*"v\K[^"]+' "$TMP_JSON" || true)"
   rm -f "$TMP_JSON"
   if [[ -z "$VERSION" ]]; then
-    echo "error: could not resolve latest version. Use -v 0.1.2" >&2
+    echo "error: could not resolve latest version. Use -v 0.1.3" >&2
     exit 1
   fi
 fi
